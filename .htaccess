@@ -1,0 +1,23 @@
+DirectoryIndex index.html index.php
+Options -Indexes
+AddDefaultCharset UTF-8
+
+# config.php ve gizli dosyalar web'den okunamaz
+<FilesMatch "^(config\.php|CLAUDE\.md|GEMINI\.md|README\.md)$|\.(sqlite|sql|log|bak)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  # Gizli klasörlere ve config dosyasına web erişimini engelle
+  RewriteRule ^(data|config|inc|sql)(/|$) - [F,L]
+  # API isteklerini PHP'ye yönlendir
+  RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

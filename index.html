@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARBEN AUTO · Araç Servis Geçmişi Sorgulama</title>
+<meta name="description" content="ARBEN AUTO müşteri portalı: plakanızı yazın, aracınızda hangi tarihte hangi parçaların değiştiğini, güncel kilometreyi ve sıradaki bakımı görün.">
+<meta name="theme-color" content="#8a4b08">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<script src="js/icons.js"></script>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="./" aria-label="ARBEN AUTO ana sayfa">
+      <img class="logo-img" src="images/logo.png" alt="ARBEN AUTO">
+    </a>
+    <nav class="topnav" aria-label="Sayfa bölümleri">
+      <a href="#sorgu" class="active"><svg class="ico ico-sm"><use href="#i-search"></use></svg>Plaka Sorgu</a>
+      <a href="#nasil"><svg class="ico ico-sm"><use href="#i-shield"></use></svg>Nasıl Çalışır?</a>
+      <a href="#iletisim"><svg class="ico ico-sm"><use href="#i-help"></use></svg>İletişim</a>
+    </nav>
+    <div class="top-actions">
+      <span class="live-pill"><i></i>Canlı Servis Kaydı</span>
+      <a class="btn btn-outline btn-sm" data-shop-tel href="#"><svg class="ico ico-sm"><use href="#i-phone"></use></svg><span data-shop="phone"></span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- SORGU -->
+  <section class="hero card" id="sorgu">
+    <span class="eyebrow"><svg class="ico ico-sm"><use href="#i-shield"></use></svg>Şeffaf &amp; Kayıtlı Servis Geçmişi</span>
+    <h1>Aracınızın Servis Geçmişi ve<br>Bakım Takibi</h1>
+    <p class="lead">Aracınızda <span data-shop="name">ARBEN AUTO</span>'da yapılan tüm bakım ve onarımları, değişen parçaları ve tarihlerini, güncel kilometreyi ve sıradaki bakımı tek ekranda görün.</p>
+
+    <form class="plate-form" id="plateForm" autocomplete="off" novalidate>
+      <label class="plate-input" for="plateInput">
+        <span class="plate-eu" aria-hidden="true"><i>★ ★</i><b>TR</b><i>★</i></span>
+        <input id="plateInput" name="plate" inputmode="text" maxlength="12" placeholder="34 ABC 123" aria-label="Plaka numarası" spellcheck="false">
+      </label>
+      <button class="btn btn-primary btn-lg" type="submit" id="plateBtn" data-busy="Sorgulanıyor…">
+        <svg class="ico"><use href="#i-search"></use></svg>Aracımı Sorgula
+      </button>
+    </form>
+    <p class="secure-note"><svg class="ico ico-sm"><use href="#i-lock"></use></svg>Kişisel verileriniz KVKK kapsamında maskelenerek gösterilir · Fiyat bilgisi paylaşılmaz</p>
+  </section>
+
+  <!-- SONUÇ -->
+  <section id="result" aria-live="polite"></section>
+
+  <!-- NASIL ÇALIŞIR -->
+  <section class="how" id="nasil">
+    <div class="sec-head">
+      <h2>Nasıl Çalışır?</h2>
+      <p>Üç adımda aracınızın tüm geçmişine ulaşın.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card card">
+        <span class="how-n">1</span>
+        <div class="ic-box"><svg class="ico"><use href="#i-search"></use></svg></div>
+        <h3>Plakanızı yazın</h3>
+        <p>Yukarıdaki alana aracınızın plakasını boşluklu ya da boşluksuz yazın.</p>
+      </article>
+      <article class="how-card card">
+        <span class="how-n">2</span>
+        <div class="ic-box"><svg class="ico"><use href="#i-history"></use></svg></div>
+        <h3>Geçmişi inceleyin</h3>
+        <p>Hangi tarihte, hangi kilometrede, hangi parçaların değiştiğini görün.</p>
+      </article>
+      <article class="how-card card">
+        <span class="how-n">3</span>
+        <div class="ic-box"><svg class="ico"><use href="#i-gauge"></use></svg></div>
+        <h3>Sıradaki bakımı takip edin</h3>
+        <p>Aracınızın kaçıncı kilometrede tekrar bakıma gelmesi gerektiğini öğrenin.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM & HARİTA -->
+  <section class="contact" id="iletisim">
+    <div class="sec-head">
+      <h2>İletişim &amp; Konum</h2>
+      <p>Bakım randevusu, fiyat bilgisi veya aracınızın durumu için bize ulaşın.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a class="c-card c-phone" data-shop-tel href="#">
+          <span class="c-ic"><svg class="ico"><use href="#i-phone"></use></svg></span>
+          <span class="c-txt"><small>Telefon</small><b data-shop="phone"></b><em>Hemen arayın</em></span>
+          <svg class="ico c-go"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <a class="c-card c-wa" data-shop-wa data-wa href="#" target="_blank" rel="noopener" hidden>
+          <span class="c-ic"><svg class="ico"><use href="#i-whatsapp"></use></svg></span>
+          <span class="c-txt"><small>WhatsApp</small><b>Mesaj gönderin</b><em>Fotoğraf ve soru iletebilirsiniz</em></span>
+          <svg class="ico c-go"><use href="#i-arrow-right"></use></svg>
+        </a>
+        <div class="c-card c-addr">
+          <span class="c-ic"><svg class="ico"><use href="#i-pin"></use></svg></span>
+          <span class="c-txt"><small>Adres</small><b data-shop="address"></b></span>
+        </div>
+        <div class="c-card" data-hours hidden>
+          <span class="c-ic"><svg class="ico"><use href="#i-clock"></use></svg></span>
+          <span class="c-txt"><small>Çalışma Saatleri</small><b data-shop="work_hours"></b></span>
+        </div>
+        <a class="c-card" data-shop-mail data-mail href="#" hidden>
+          <span class="c-ic"><svg class="ico"><use href="#i-mail"></use></svg></span>
+          <span class="c-txt"><small>E-posta</small><b data-shop="email"></b></span>
+          <svg class="ico c-go"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+
+      <div class="map-card card" data-map>
+        <div class="map-frame">
+          <div class="map-load"><span class="spinner dark"></span>Harita yükleniyor…</div>
+          <div class="map-switch" role="tablist" aria-label="Harita kaynağı">
+            <button type="button" class="on" data-map-src="yandex" role="tab" aria-selected="true">Yandex</button>
+            <button type="button" data-map-src="google" role="tab" aria-selected="false">Google</button>
+          </div>
+        </div>
+        <div class="map-bar">
+          <div class="map-addr">
+            <span class="logo-mark sm"><svg class="ico"><use href="#i-garage"></use></svg></span>
+            <span><b data-shop="name">ARBEN AUTO</b><small data-shop="address"></small></span>
+          </div>
+          <div class="map-btns">
+            <a class="btn btn-primary btn-sm" data-route-yandex target="_blank" rel="noopener" href="#"><svg class="ico ico-sm"><use href="#i-pin"></use></svg>Yol Tarifi Al</a>
+            <a class="btn btn-outline btn-sm" data-route-google target="_blank" rel="noopener" href="#">Google Haritalar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="f-brand">
+      <a class="logo" href="./">
+        <img class="logo-img" src="images/logo.png" alt="ARBEN AUTO">
+      </a>
+      <p>Aracınızın bakım geçmişi her zaman kayıt altında. Sorularınız için bize ulaşabilirsiniz.</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <ul class="f-list">
+        <li><svg class="ico ico-sm"><use href="#i-pin"></use></svg><span data-shop="address"></span></li>
+        <li><svg class="ico ico-sm"><use href="#i-phone"></use></svg><a data-shop-tel href="#"><span data-shop="phone"></span></a></li>
+        <li data-wa hidden><svg class="ico ico-sm"><use href="#i-whatsapp"></use></svg><a data-shop-wa href="#" target="_blank" rel="noopener">WhatsApp ile yazın</a></li>
+        <li data-mail hidden><svg class="ico ico-sm"><use href="#i-mail"></use></svg><a data-shop-mail href="#"><span data-shop="email"></span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Müşteri Güvencesi</h4>
+      <ul class="f-list plain">
+        <li>Kayıtlı ve tarihli servis geçmişi</li>
+        <li>Kişisel verileriniz maskelenir (KVKK)</li>
+        <li>Değişen her parça listelenir</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span>© <span id="yr"></span> <span data-shop="name">ARBEN AUTO</span>. Tüm hakları saklıdır.</span>
+    <span class="f-credit">Bu site <a href="https://locenta.com" target="_blank" rel="noopener">Locenta Yazılım</a> tarafından yapılmıştır.</span>
+    <a href="admin/" class="f-admin"><svg class="ico ico-sm"><use href="#i-lock"></use></svg>Yönetici Girişi</a>
+  </div>
+</footer>
+
+<script src="js/util.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>
